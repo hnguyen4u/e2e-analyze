@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  /* System stacks only: no webfont swap flash. On macOS this is SF Pro / SF Mono. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Dark palette (default theme; light overrides below flip these at runtime) */
+  --color-bg: #0a0a0e;
+  --color-panel: #131318;
+  --color-panel-2: #1b1b22;
+  --color-ink: #f5f5f7;
+  --color-ink-soft: #9d9da6;
+
+  /* Hairlines and subtle fills, relative to the current theme */
+  --color-line: rgb(255 255 255 / 0.1);
+  --color-line-strong: rgb(255 255 255 / 0.16);
+  --color-line-soft: rgb(255 255 255 / 0.06);
+  --color-fill: rgb(255 255 255 / 0.05);
+  --color-fill-2: rgb(255 255 255 / 0.1);
+
+  /* Single interactive accent */
+  --color-accent: #2997ff;
+  --color-accent-deep: #0071e3;
+
+  /* Semantic risk levels (data meaning, not decoration) */
+  --color-risk: #ff453a;
+  --color-medium: #ff9f0a;
+  --color-good: #30d158;
+  --color-excellent: #64d2ff;
+
+  /* Row-role marking colors (functional highlighting in the preview grid) */
+  --color-role-header: #4da3ff;
+  --color-role-usl: #ffb340;
+  --color-role-lsl: #bf5af2;
+  --color-role-data: #30d158;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+/* Light theme: applied when the picker (or system preference in auto) says so. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #f5f5f7;
+  --color-panel: #ffffff;
+  --color-panel-2: #f0f0f2;
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #6e6e73;
+
+  --color-line: rgb(0 0 0 / 0.12);
+  --color-line-strong: rgb(0 0 0 / 0.2);
+  --color-line-soft: rgb(0 0 0 / 0.07);
+  --color-fill: rgb(0 0 0 / 0.04);
+  --color-fill-2: rgb(0 0 0 / 0.08);
+
+  --color-accent: #0071e3;
+  --color-accent-deep: #0060c2;
+
+  --color-risk: #d70015;
+  --color-medium: #a95500;
+  --color-good: #1e8a3c;
+  --color-excellent: #0071a4;
+
+  --color-role-header: #1d6fe0;
+  --color-role-usl: #a95500;
+  --color-role-lsl: #8944ab;
+  --color-role-data: #1e8a3c;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Atmospheric glow, fixed so it never repaints on scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 340px at 18% -8%, rgb(41 151 255 / 0.13), transparent 70%),
+    radial-gradient(700px 400px at 85% -12%, rgb(191 90 242 / 0.09), transparent 70%);
+}
+
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(600px 340px at 18% -8%, rgb(0 113 227 / 0.08), transparent 70%),
+    radial-gradient(700px 400px at 85% -12%, rgb(137 68 171 / 0.06), transparent 70%);
+}
+
+/* Display-headline gradient, used once per page. */
+.display-gradient {
+  background-image: linear-gradient(96deg, #2997ff 0%, #8a7bff 48%, #ff5ca8 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+:root[data-theme="light"] .display-gradient {
+  background-image: linear-gradient(96deg, #0071e3 0%, #6b5bd2 48%, #d63384 100%);
+}
+
+/* Section reveal on first paint: opacity/transform only, GPU-cheap. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+}
